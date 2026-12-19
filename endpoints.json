@@ -28,6 +28,27 @@
         "capacity": 10,
         "ticket": 30
     },
+    {
+        "source": "melligold",
+        "url": "https://melligold.com/api/v1/authentication/login-register/",
+        "data": {
+            "mobile":"0{phone}",
+            "method":"auto"
+        },
+        "method": "POST",
+        "capacity": 5,
+        "ticket": 40
+    },
+    {
+        "source": "hoosha",
+        "url": "https://api.hoosha.ai/account/api/otp-1/",
+        "data": {
+            "phone": "0{phone}"
+        },
+        "method": "POST",
+        "capacity": 1,
+        "ticket": 100
+    },
     {   
         "source": "keylid.com",
         "url": "https://api.accounts.keylid.com/api/auth/v2/users/register/",
