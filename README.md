@@ -98,18 +98,22 @@ specified HTTP method and endpoint requirements.
 The `ticket` value represents the endpoint's selection weight. It is calculated
 from the endpoint's observed success rate and relative capacity.
 
-```text
-success_rate = min(sent / requested, 1)
+```python
+import math
 
-capacity_weight = log(capacity + 1, max_capacity + 1)
 
-ticket = min(
-    max(
-        round(100 * success_rate^0.6 * capacity_weight^0.4),
-        0
-    ),
-    100
-)
+def calc_ticket(sent: int, requested: int, capacity: int, max_capacity: int) -> int:
+    success_rate = min(sent / requested, 1)
+
+    capacity_weight = math.log(capacity + 1, max_capacity + 1)
+
+    return min(
+        max(
+            round(100 * success_rate**0.6 * capacity_weight**0.4),
+            0
+        ),
+        100
+    )
 ```
 
 If `requested < 1` or `max_capacity < 1`, the ticket is `0`.
